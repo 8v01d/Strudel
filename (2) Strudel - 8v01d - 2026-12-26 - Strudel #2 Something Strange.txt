@@ -1,0 +1,66 @@
+//@title 2026-12-26 Strudel #2 Something Strange @by 8v01d
+
+$: 
+note("<[c4 eb4 g4] [ab3 c4 eb4] [bb3 d4 f4] [g3 bb3 d4]>")
+.slow(4)
+.sound("square")
+.room(0.9)
+.gain(0.3)
+.jux(rev)
+.striate(4)
+//.sometimesBy(0.3, x => x.fast(4))
+//.struct("x*2 ~ x*4 ~")
+//.struct("x*2!3 ~ x*6? ~")
+//.struct("x*3!6 ~ x*2!8 ~")
+
+$:
+note("~ eb5 ~ g5 bb5 ~ g5 eb5")
+.sound("triangle")
+.slow(4)
+.delay(0.5)
+.room(0.9)
+.gain(0.25)
+.striate(4)
+.sometimesBy(0.1, x => x.fast(4))
+//.struct("x ~ x ~ ~ x ~ x ~ ~ ~ x ~ x ~ ~")
+.struct("x*2 ~ x*4 ~")
+
+$: 
+s("bd ~ ~ bd")
+.gain(0.5)
+
+$: 
+s("~ sd ~ sd")
+.gain(0.3)
+.sometimesBy(0.2, x => x.fast(2))
+
+$: 
+s("sd*8")
+.sometimesBy(0.3, x => x.fast(2))
+.gain(0.12)
+
+$: 
+s("bd*4")
+.lpf(120)
+.gain(0.3)
+.sometimesBy(0.3, x => x.fast(2))
+
+$: 
+s("triangle*6")
+.gain(1.5)
+.sometimesBy(0.8, x => x.fast(6))
+
+$: 
+s("~ sh*4 ~ sh*16")
+.room(0.6)
+.sometimesBy(0.3, x => x.fast(2))
+.gain(0.3)
+
+$: 
+s("~ ~ [lt mt ht] ~").speed(1.2)
+.gain(0.3)
+
+$: 
+s("rd ~ ~ ~")
+.room(0.8)
+.gain(0.3)
