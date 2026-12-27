@@ -1,0 +1,47 @@
+//@title 2026-12-26 Yay @by 8v01d
+
+$: s("bd").when(
+  x => x % 4 == 0,
+  x => x
+).striate(4)
+.jux(rev)
+.sometimesBy(0.3, x => x.fast(4))
+//.struct("x*3!6 ~ x*2!8 ~")
+
+$: s("hh").when(
+  x => x % 2 == 0,
+  x => x.fast(4)
+)//.striate(4)
+//.jux(rev)
+//.sometimesBy(0.3, x => x.fast(4))
+
+$: stack(
+  s("bd ~ ~ ~").bank("RolandTR909"),
+  s("~ cp ~ ~").every(2, x => x),
+  s("hh*8").every(4, x => x),
+  note("c2 ~ ~ ~").s("sawtooth").every(8, x => x)//.sometimesBy(0.3, x => x.fast(4))
+)//.striate(4)
+//.jux(rev)
+//.sometimesBy(0.3, x => x.fast(4))
+//.struct("x*3!6 ~ x*2!8 ~")
+
+_$: note("<e5 [g5 a5] ~ g5 ~ ~ e5 d5 c5>*16")
+  .s("square")
+  .slow(2)
+  .delay(0.25)
+  .room(0.7)
+  .gain(0.6)
+//.jux(rev)
+//.striate(4)
+//.sometimesBy(0.3, x => x.fast(4))
+//.struct("x*2 ~ x*4 ~")
+//.struct("x*2!3 ~ x*6? ~")
+//.struct("x*3!6 ~ x*2!8 ~")
+
+_$: note("e5 g5 a5 ~ g5 e5 d5 c5")
+  .s("gm_piano")
+  .slow(2)
+  .delay(0.25)
+  .room(0.7)
+  .size(6)
+  .gain(0.5)
