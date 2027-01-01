@@ -1,0 +1,97 @@
+//@title 2026-12-28 Simple Composition @by 8v01d
+
+setcpm(130/4)   // 130 BPM
+
+let drum1 = s("sd:17/2").chop(16)
+
+let drum2 = s("hh*8")
+.gain(sine.range(0.15,0.5).slow(4))
+
+let drum3 = s("bd*4").almostNever(ply(2))
+.sometimesBy(0.2, x => x.fast(2))
+
+let drum4 = s("sd:2/2").chop(16)
+.scrub(irand(16).seg(16).div(16))
+.almostNever(ply(4))
+
+let drum5 = s("sd*4").almostNever(ply(2)).lpf(800)
+
+let drum6 =  s("~ cp ~ cp").gain(0.6)
+
+let sound1 = 
+note("c3 eb3 g3 bb3")
+.s("supersaw")
+.slow(2)
+.room(0.5)
+.scale("a:pentatonic")
+.lpf(600)
+.rel(2)
+.jux(press)
+.gain(0.8)
+
+let sound2 =
+note("[6]!5 [7]!2 <3 5>")
+.s("piano")
+.slow(2)
+.room(0.5)
+.scale("a:pentatonic")
+.lpf(600)
+.gain(1.7)
+.rel(2)
+
+$: arrange (
+  [2, sound1],
+  [8, sound1],
+  [16, sound1],
+  [4, sound1],
+)
+
+$: arrange (
+  [2, silence],
+  [8, sound2],
+  [32, sound2],
+  [4, sound2],
+)
+
+$: arrange (
+  [8, silence],
+  [8, silence],
+  [16, drum1],
+  [4, silence],
+)
+
+$: arrange (
+  [4, silence],
+  [8, drum2],
+  [16, drum2],
+  [4, silence],
+)
+
+$: arrange (
+  [4, silence],
+  [8, silence],
+  [16, drum3],
+  [4, silence],
+)
+
+$: arrange (
+  [4, silence],
+  [8, silence],
+  [32, drum4], 
+  [4, silence],
+)
+
+$: arrange (
+  [4, silence],
+  [8, silence],
+  [16, drum5],
+  [4, silence],
+)
+
+$: arrange (
+  [4, silence],
+  [8, silence],
+  [32, drum6],
+  [4, silence],
+)
+//.sometimesBy(0.2, x => x.fast(2))
